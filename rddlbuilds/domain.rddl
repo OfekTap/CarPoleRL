@@ -7,7 +7,7 @@
 // balance a pole on top of the cart. This domain is chosen to be
 // difficult for short-sighted planners due to the relatively sparse
 // reward structure, which assigns a reward of 1 while the pole
-// has not fallen over. The actions in this domain are {0, 1} indicating
+// has not fallen over. The actions in this domain are {-1, 0, 1} indicating
 // the side to apply force to.
 //
 // References: 
@@ -61,9 +61,7 @@ domain cart_pole_discrete {
 
     cpfs {
 		// the actual signed force on the cart
-		force = if(force-side == 1)
-				 then FORCE-MAG
-				 else -FORCE-MAG;
+		force = force-side * FORCE-MAG;
 		
 		// compute the pole angular acceleration
 		temp = (force + POLE-LEN * POLE-MASS * pow[ang-vel, 2] * sin[ang-pos]) / (CART-MASS + POLE-MASS);
@@ -103,7 +101,7 @@ domain cart_pole_discrete {
     };
 
     action-preconditions {
-        force-side >= 0;
+        force-side >= -1;
 		force-side <= 1;
     };
 
