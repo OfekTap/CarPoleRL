@@ -78,8 +78,8 @@ domain cart_pole_discrete {
 		ang-vel' = ang-vel + TIME-STEP * ang-acc;
     };
 
-    // rt = −pow[pos, 2] - pow[ang-pos,2] - pow[vel,2] - pow[ang-vel,2 ] - 0.1 * pow[force / FORCE-MAG]
-    reward = 1.0;
+    rt = −pow[pos, 2] - pow[ang-pos,2] - pow[vel,2] - pow[ang-vel,2 ] - 0.1 * pow[force / FORCE-MAG]
+    reward = rt;
 
     termination {
 		pos < -POS-LIMIT | pos > POS-LIMIT;
