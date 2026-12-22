@@ -9,3 +9,10 @@ STATE_KEYS = ("pos", "ang-pos", "vel", "ang-vel")
 
 class EnviormentParams:
     INIT_RANGE = 0.05
+
+
+class DQNParams:
+    EPSILON_START = 1.0
+    EPSILON_END = 0.1
+    BUFFER_SIZE = 1000000
+
