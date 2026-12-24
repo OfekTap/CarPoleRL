@@ -19,7 +19,7 @@ def main():
 
     for episode in range(NUM_EPISODES ):
         reward = agent.run_episode(train=True)
-        if episode + 1 % 10 == 0:
+        if (episode + 1) % 10 == 0:
             print(f"episode {episode + 1}/{NUM_EPISODES}  reward {reward:.1f}  epsilon {agent.epsilon:.2f}", flush=True)
 
     env.close()

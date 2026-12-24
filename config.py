@@ -18,6 +18,7 @@ class DQNParams:
     BATCH_SIZE = 32
     GAMMA = 0.99
     TARGET_UPDATE_FREQ = 1000
+    EPSILON_DECAY_STEPS = 1_000_000
 
 class TrainingParams:
     LEARNING_FREQ = 4
