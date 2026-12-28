@@ -1,3 +1,6 @@
+from pathlib import Path
+
+
 class StateParams:
     STATE_DIM = 4
     ACTION_DIM = 3
@@ -22,3 +25,9 @@ class DQNParams:
 
 class TrainingParams:
     LEARNING_FREQ = 4
+
+
+class ResultsParams:
+    RESULTS_DIR = Path("results")   # relative: run from the project root
+    EVAL_EVERY = 10
+    EVAL_EPISODES = 10
